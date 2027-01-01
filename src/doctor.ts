@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import chalk from 'chalk';
 import { configExists, loadConfig, validateToken, checkConnectivity, type LaymanConfig } from './config.js';
 import { detectInstalledEditors, getEditorDisplayName } from './workspace.js';
+import { expandHome } from './paths.js';
 import { ScriptDescriber } from './describers/script-describer.js';
 import { checkLLMConnection, getLLMConfigError } from './contribute/llm.js';
 
@@ -138,7 +139,7 @@ export async function runDoctor(): Promise<void> {
     });
 
     // 11. Workspace directory
-    const wsDir = config.workspace_dir.replace(/^~/, os.homedir());
+    const wsDir = expandHome(config.workspace_dir);
     const wsExists = fs.existsSync(wsDir);
     results.push({
       label: 'Workspace dir',

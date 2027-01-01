@@ -2,23 +2,16 @@ import { Octokit } from '@octokit/rest';
 import simpleGit from 'simple-git';
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import * as p from '@clack/prompts';
 import type { GitHubRepo } from './describers/index.js';
 import { printError, printInfo, printWarning } from './ui/display.js';
 import { askOverwriteRepo } from './ui/prompts.js';
+import { expandHome } from './paths.js';
 
 let cachedUsername: string | null = null;
 
 function createOctokit(token: string): Octokit {
   return new Octokit({ auth: token, userAgent: 'project-layman' });
-}
-
-function expandHome(p: string): string {
-  if (p.startsWith('~')) {
-    return path.join(os.homedir(), p.slice(1));
-  }
-  return p;
 }
 
 function sanitizeSearchQuery(query: string): string {

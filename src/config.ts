@@ -4,6 +4,7 @@ import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { checkLLMConnection, getLLMConfigError } from './contribute/llm.js';
 import { signInWithChatGPT, type OpenAIOAuthConnection } from './auth/openai.js';
+import { expandHome } from './paths.js';
 import * as p from '@clack/prompts';
 import chalk from 'chalk';
 
@@ -398,7 +399,7 @@ export async function runSetupWizard(): Promise<LaymanConfig> {
     llm,
     editor: editorCommand,
     editor_command: editorCommand,
-    workspace_dir: (wsDir as string).replace(/^~/, os.homedir()),
+    workspace_dir: expandHome(wsDir as string),
     default_result_count: 10,
     clone_protocol: cloneProtocol,
   };
